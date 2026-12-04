@@ -7,6 +7,7 @@ before planning; open a note when its topic comes up.
 | Note | What it holds |
 | - | - |
 | [crates-io-publish.md](crates-io-publish.md) | crates.io: both crates published (0.4.3 the latest); Trusted Publishing and the social preview still to do |
+| [dependency-updates.md](dependency-updates.md) | Renovate: what it tracks, the fixup workflow and its token, what stays manual, what to watch |
 
 ## References
 

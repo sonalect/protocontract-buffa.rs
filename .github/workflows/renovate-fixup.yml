@@ -1,0 +1,178 @@
+# What the Renovate app cannot do on its own branches
+# (.github/renovate.json5):
+#   - the sha256 of mise in the workflows, after MISE_VERSION moved;
+#   - `mise lock`, for the tools Renovate's mise manager does not know;
+#   - `mise run generate`, after an update that changes the generated code.
+#
+# Two jobs. `prepare` runs the code of the updated dependencies and holds no
+# secret; it hands over a patch of the lock and the generated files. `push`
+# runs none of it: it applies the patch to a clean checkout, writes the
+# checksums itself (the patch never touches a workflow), and pushes.
+#
+# The push uses the secret REPIN_TOKEN (a fine-grained token with Contents
+# and Workflows read and write on this repository), not GITHUB_TOKEN: a push
+# made with GITHUB_TOKEN starts no workflow, so CI would never test the
+# result. The push starts this workflow again, which then finds nothing to
+# change.
+name: Renovate fixup
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renovate-fixup-${{ github.head_ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  prepare:
+    name: Prepare
+    if: >-
+      startsWith(github.head_ref, 'renovate/') &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.head_ref }}
+          persist-credentials: false
+
+      - name: Write the checksums of mise
+        run: .github/scripts/mise-checksums.sh
+
+      - name: Install the toolchain
+        run: |
+          set -euo pipefail
+          if ! command -v rustup >/dev/null; then
+            curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+            export PATH="${HOME}/.cargo/bin:${PATH}"
+            echo "${HOME}/.cargo/bin" >> "${GITHUB_PATH}"
+          fi
+          rustup toolchain install
+
+      # The version and checksum ci.yml holds now, read from the file: the
+      # step above has just written the checksum.
+      - name: Install mise
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's/^ *MISE_VERSION: *//p' .github/workflows/ci.yml)"
+          sha256="$(sed -n 's/^ *MISE_SHA256: *//p' .github/workflows/ci.yml)"
+          dir="${RUNNER_TEMP}/mise"
+          mkdir -p "${dir}"
+          curl -fsSL -o "${dir}/mise" \
+            "https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-linux-x64"
+          echo "${sha256}  ${dir}/mise" | sha256sum -c
+          chmod +x "${dir}/mise"
+          echo "${dir}" >> "${GITHUB_PATH}"
+          echo "MISE_VERSION=${version}" >> "${GITHUB_ENV}"
+
+      # No `--platform`: a plain run locks every platform mise.lock holds
+      # and drops the entries of the old version. A newer lockfile format
+      # needs a newer mise: raise `min_version` with it.
+      - name: Lock the tools
+        id: lock
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          mise trust
+          mise lock
+          git fetch --depth=1 origin "${BASE}"
+          format() { sed -n 's/^lockfile_version = //p'; }
+          if [[ "$(format < mise.lock)" != "$(git show FETCH_HEAD:mise.lock | format)" ]]; then
+            sed -i "s/^min_version = .*/min_version = \"${MISE_VERSION}\"/" mise.toml
+          fi
+
+      - name: Generate
+        id: generate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mise install --locked
+          mise run generate
+
+      # A generate that failed leaves half-written trees: they stay out, and
+      # the lock still goes in, so CI shows the real error.
+      - name: Make the patch
+        if: ${{ !cancelled() && steps.lock.outcome == 'success' }}
+        env:
+          GENERATED: ${{ steps.generate.outcome }}
+        run: |
+          set -euo pipefail
+          paths=(mise.toml mise.lock .mise/locks)
+          if [[ "${GENERATED}" == success ]]; then
+            paths+=(rust/golden/src/generated examples/*/api/src/generated)
+          fi
+          git add -A -- "${paths[@]}"
+          git diff --cached --binary > "${RUNNER_TEMP}/fixup.patch"
+          git diff --cached --stat
+
+      - name: Hand over the patch
+        if: ${{ !cancelled() && steps.lock.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fixup
+          path: ${{ runner.temp }}/fixup.patch
+          if-no-files-found: error
+
+  push:
+    name: Push
+    needs: prepare
+    if: ${{ !cancelled() && needs.prepare.result != 'skipped' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.head_ref }}
+          persist-credentials: false
+
+      - name: Download the patch
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: fixup
+          path: ${{ runner.temp }}/fixup
+
+      - name: Apply the patch and write the checksums
+        run: |
+          set -euo pipefail
+          patch="${RUNNER_TEMP}/fixup/fixup.patch"
+          if [[ -s "${patch}" ]]; then
+            git apply --index \
+              --include=mise.toml --include=mise.lock --include='.mise/locks/*' \
+              --include='rust/golden/src/generated/*' \
+              --include='examples/*/api/src/generated/*' \
+              "${patch}"
+          fi
+          .github/scripts/mise-checksums.sh
+          git add -- .github/workflows
+
+      - name: Push
+        env:
+          BRANCH: ${{ github.head_ref }}
+          REPIN_TOKEN: ${{ secrets.REPIN_TOKEN }}
+        run: |
+          set -euo pipefail
+          if git diff --cached --quiet; then
+            echo "Nothing to fix up."
+            exit 0
+          fi
+          if [[ -z "${REPIN_TOKEN}" ]]; then
+            echo "::error::the branch needs a fixup and the secret REPIN_TOKEN is not set."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Fix up the Renovate update."
+          git push "https://x-access-token:${REPIN_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${BRANCH}"

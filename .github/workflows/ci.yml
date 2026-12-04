@@ -1,0 +1,111 @@
+# Every pull request and every commit of main: `mise run gate` (mise.toml),
+# the command that runs before a local commit, and the minimum Rust version.
+# One platform here; release.yml runs the gate on all six before a release.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A new push to a pull request cancels the run of the old one. Every other
+  # run has a group of its own, so each commit of main is checked.
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+env:
+  # As in release.yml. The checksum is that of the linux-x64 binary;
+  # .github/scripts/mise-checksums.sh writes it.
+  MISE_VERSION: 2026.11.12
+  MISE_SHA256: 9c12c24f5eac6b6357e5265e2629166cc3005459037f5d747680a99e375ff2ab
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  gate:
+    name: Gate
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # rust-toolchain.toml selects the toolchain and its components.
+      - name: Install the toolchain
+        run: |
+          set -euo pipefail
+          if ! command -v rustup >/dev/null; then
+            curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+            export PATH="${HOME}/.cargo/bin:${PATH}"
+            echo "${HOME}/.cargo/bin" >> "${GITHUB_PATH}"
+          fi
+          rustup toolchain install
+
+      - name: Install mise
+        run: |
+          set -euo pipefail
+          dir="${RUNNER_TEMP}/mise"
+          mkdir -p "${dir}"
+          curl -fsSL -o "${dir}/mise" \
+            "https://github.com/jdx/mise/releases/download/v${MISE_VERSION}/mise-v${MISE_VERSION}-linux-x64"
+          echo "${MISE_SHA256}  ${dir}/mise" | sha256sum -c
+          chmod +x "${dir}/mise"
+          echo "${dir}" >> "${GITHUB_PATH}"
+
+      # The token lifts GitHub's rate limit on the release downloads.
+      - name: Install the tools
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mise trust
+          mise install --locked
+
+      # No token: the gate runs the tests and the build scripts of the
+      # dependencies.
+      - name: Gate
+        run: mise run gate
+
+  # What a consumer compiles (the runtime and the generated code) must
+  # build with the workspace's rust-version, older than the pinned
+  # toolchain. Cargo only, on one platform: the code is the same on all.
+  msrv:
+    name: Minimum Rust version
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Rust
+        run: |
+          set -euo pipefail
+          if ! command -v rustup >/dev/null; then
+            curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+            echo "${HOME}/.cargo/bin" >> "${GITHUB_PATH}"
+          fi
+
+      # The version comes from Cargo.toml, so the check cannot drift from
+      # the declared floor. `+<version>` overrides rust-toolchain.toml.
+      - name: Build and test with the minimum Rust version
+        run: |
+          set -euo pipefail
+          msrv="$(sed -n 's/^rust-version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)"
+          test -n "${msrv}"
+          echo "rust-version ${msrv}"
+          rustup toolchain install "${msrv}" --profile minimal
+          cargo "+${msrv}" check --locked -p protocontract --no-default-features
+          cargo "+${msrv}" test --locked -p protocontract --all-features
+          cargo "+${msrv}" test --locked -p contract-golden \
+            -p glossary-api -p glossary-consumer -p glossary-provider -p glossary-app

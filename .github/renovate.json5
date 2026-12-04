@@ -1,0 +1,130 @@
+// Renovate (Mend Renovate App): dependency update pull requests.
+// What it tracks, the groups, and why: .claude/notes/dependency-updates.md.
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: ['config:recommended', 'helpers:pinGitHubActionDigests'],
+  // Trial schedule: every day, so the flow can be watched. Widen to weekly
+  // once it is trusted (the note says how).
+  schedule: ['* 0-5 * * *'],
+  // .claude/rules/dependency-quarantine.md: no version younger than 2 days,
+  // security updates included. `strict` opens no branch until the age has
+  // passed.
+  minimumReleaseAge: '2 days',
+  internalChecksFilter: 'strict',
+  vulnerabilityAlerts: { minimumReleaseAge: '2 days' },
+  labels: ['dependencies'],
+  // .github/workflows/renovate-fixup.yml commits to Renovate's branches.
+  // Renovate must not take that commit for a hand edit, and rebases only on
+  // a conflict, so it does not push over the fixup again and again.
+  gitIgnoredAuthors: ['41898282+github-actions[bot]@users.noreply.github.com'],
+  rebaseWhen: 'conflicted',
+  cargo: {
+    // The transitive crates of Cargo.lock. cargo runs with the pinned
+    // toolchain, so the quarantine of .cargo/config.toml holds.
+    lockFileMaintenance: { enabled: true, schedule: ['* 0-5 * * 1'] },
+  },
+  customManagers: [
+    // The mise manager of Renovate reads neither the tools [tool_alias]
+    // names nor the http backend: the next four.
+    {
+      customType: 'regex',
+      description: 'protoc-gen-buffa and protoc-gen-buffa-packaging',
+      managerFilePatterns: ['/^mise\\.toml$/'],
+      matchStrings: [
+        'protoc-gen-buffa(?:-packaging)? = \\{ version = "(?<currentValue>[^"]+)"',
+      ],
+      depNameTemplate: 'anthropics/buffa',
+      datasourceTemplate: 'github-releases',
+      extractVersionTemplate: '^v(?<version>.+)$',
+    },
+    {
+      customType: 'regex',
+      description: 'protoc-gen-connect-rust',
+      managerFilePatterns: ['/^mise\\.toml$/'],
+      matchStrings: [
+        'protoc-gen-connect-rust = \\{ version = "(?<currentValue>[^"]+)"',
+      ],
+      depNameTemplate: 'anthropics/connect-rust',
+      datasourceTemplate: 'github-releases',
+      extractVersionTemplate: '^v(?<version>.+)$',
+    },
+    {
+      // The repository tags the plugin and the crate apart.
+      customType: 'regex',
+      description: 'protoc-gen-protovalidate-buffa',
+      managerFilePatterns: ['/^mise\\.toml$/'],
+      matchStrings: [
+        'protoc-gen-protovalidate-buffa = \\{ version = "(?<currentValue>[^"]+)"',
+      ],
+      depNameTemplate: 'mathematic-inc/protovalidate-buffa',
+      datasourceTemplate: 'github-releases',
+      extractVersionTemplate: '^protoc-gen-protovalidate-buffa-v(?<version>.+)$',
+    },
+    {
+      customType: 'regex',
+      description: 'The protos of protovalidate',
+      managerFilePatterns: ['/^mise\\.toml$/'],
+      matchStrings: [
+        '"http:protovalidate" = \\{ version = "(?<currentValue>[^"]+)"',
+      ],
+      depNameTemplate: 'bufbuild/protovalidate',
+      datasourceTemplate: 'github-releases',
+      extractVersionTemplate: '^v(?<version>.+)$',
+    },
+    {
+      // The checksums next to it: renovate-fixup.yml.
+      customType: 'regex',
+      description: 'mise in the workflows',
+      managerFilePatterns: ['/^\\.github/workflows/[^/]+\\.yml$/'],
+      matchStrings: ['MISE_VERSION: (?<currentValue>\\d+\\.\\d+\\.\\d+)'],
+      depNameTemplate: 'jdx/mise',
+      datasourceTemplate: 'github-releases',
+      extractVersionTemplate: '^v(?<version>.+)$',
+    },
+    {
+      // The plugin's rust-version is the pinned toolchain. The workspace's
+      // is the minimum a consumer needs, and moves by hand.
+      customType: 'regex',
+      description: "The plugin's rust-version",
+      managerFilePatterns: [
+        '/^rust/protoc-gen-protocontract-buffa/Cargo\\.toml$/',
+      ],
+      matchStrings: ['rust-version = "(?<currentValue>[^"]+)"'],
+      depNameTemplate: 'rust',
+      datasourceTemplate: 'rust-version',
+    },
+  ],
+  packageRules: [
+    {
+      // Cargo.toml has caret ranges (the crates are published); an update
+      // moves Cargo.lock inside the range and Cargo.toml only for a version
+      // out of it, so the floor a consumer sees does not climb on every
+      // release (.claude/rules/dependency-quarantine.md).
+      matchManagers: ['cargo'],
+      rangeStrategy: 'update-lockfile',
+      prBodyNotes: [
+        'No `CHANGELOG.md` edit here: moves a consumer sees are written at release.',
+      ],
+    },
+    // The crates and the protoc plugins of one project stay together.
+    {
+      groupName: 'buffa',
+      matchPackageNames: ['/^buffa(-.+)?$/', 'anthropics/buffa'],
+    },
+    {
+      groupName: 'connect',
+      matchPackageNames: ['connectrpc', 'anthropics/connect-rust'],
+    },
+    {
+      groupName: 'protovalidate',
+      matchPackageNames: [
+        'protovalidate-buffa',
+        'mathematic-inc/protovalidate-buffa',
+        'bufbuild/protovalidate',
+      ],
+    },
+    { groupName: 'Rust toolchain', matchDatasources: ['rust-version'] },
+    { groupName: 'mise', matchPackageNames: ['jdx/mise'] },
+    { groupName: 'GitHub Actions', matchManagers: ['github-actions'] },
+  ],
+}
