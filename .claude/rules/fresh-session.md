@@ -47,7 +47,7 @@ suggestion is advice, not a gate.
 
 Levels, low to high: `low`, `medium`, `high`, `xhigh`, `max`. The owner
 sets them (`/effort`, or the `/model` menu). Effort is separate from the
-model choice in `delegation.md`; both spend the same usage limits.
+model choice; both spend the same usage limits.
 
 | Level | Task |
 | - | - |

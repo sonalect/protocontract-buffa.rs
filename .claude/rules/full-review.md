@@ -2,7 +2,7 @@
 
 When the owner asks for a **full review**, review **all code and all
 docs** in the repository. That means every handwritten source file
-(`src/`, `tests/`, the plugin, BUILD, proto, golden files, scripts), and
+(`src/`, `tests/`, the plugin, `mise.toml`, workflows, proto, golden files, scripts), and
 every document (`DESIGN.md`, README, CHANGELOG, and equivalent). Not the
 documents alone. Not the current diff. Not the last stage. Not the focused file.
 

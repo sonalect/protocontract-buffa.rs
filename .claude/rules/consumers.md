@@ -32,8 +32,7 @@ Before calling such a change done:
 2. Bump per `.claude/skills/versioning/SKILL.md` at release: breaking →
    minor while major is 0.
 3. Once Knowqore uses protocontract-buffa, check it as a real-world sample:
-   `git grep -n contract ../knowqore` (or ask `scout`), and tell the
-   owner which of its call sites change. Knowqore passing is a sample, not
+   `git grep -n contract ../knowqore`, and tell the owner which of its call sites change. Knowqore passing is a sample, not
    proof that other consumers are safe.
 
 protocontract-buffa sits next to two generators it does not own. The Rust paths it

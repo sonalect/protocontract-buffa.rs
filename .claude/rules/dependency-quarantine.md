@@ -8,8 +8,7 @@ published less than **2 days** ago.
 This is a quiet quarantine against freshly published malicious releases.
 
 - Check the registry API or package page for that version. Do not trust
-  memory, download mirrors, or lockfile dates. The `scout` agent can do
-  the lookup.
+  memory, download mirrors, or lockfile dates.
 - If the wanted version is too new, take the newest version that is at
   least 2 days old, or wait. Do not add the package if no qualifying
   version exists.
