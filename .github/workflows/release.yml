@@ -29,7 +29,7 @@ permissions:
 
 env:
   # mise.lock is lockfile format 4, which mise reads from 2026.11.11.
-  MISE_VERSION: 2026.11.12
+  MISE_VERSION: 2026.12.1
   PLUGIN: protoc-gen-protocontract-buffa
 
 defaults:
@@ -86,38 +86,38 @@ jobs:
           - platform: linux-amd64
             runner: ubuntu-26.04
             mise: linux-x64
-            mise_sha256: 9c12c24f5eac6b6357e5265e2629166cc3005459037f5d747680a99e375ff2ab
+            mise_sha256: 54d8ad3a649752eebefb30d4e9bc6febc9f158fc6f472ff51a38e6a777c3a610
             target: x86_64-unknown-linux-musl
             file: linux-x86_64
           - platform: linux-arm64
             runner: ubuntu-26.04-arm
             mise: linux-arm64
-            mise_sha256: 52f4a75495bde5571d5d0a45b4d9b5227c2c099b92f9be85328569e67b12c553
+            mise_sha256: a82a02048e4802535fa703a2d197885f64a840c97bb5592ca81a1a020a9e864f
             target: aarch64-unknown-linux-musl
             file: linux-aarch64
           - platform: macos-amd64
             runner: macos-26-intel
             mise: macos-x64
-            mise_sha256: 14954fb2f451636a53a04c025e1bf896f5f47f3fd19aaac9f6ff792fdfdbc18d
+            mise_sha256: 4f78396de8ec510ea63bddda771071fe33a09d126363256930ab7c7c1f4c634c
             target: x86_64-apple-darwin
             file: darwin-x86_64
           - platform: macos-arm64
             runner: macos-26
             mise: macos-arm64
-            mise_sha256: 87b2bd5a1b88a612ee8856df23499404b115870b5a8a8e008763c7cd51c8d412
+            mise_sha256: 02d17fa1533dab5ecc6d81f61542c25a5a48185d7ac1f8d82e8a9be2334b8f05
             target: aarch64-apple-darwin
             file: darwin-aarch64
           - platform: windows-amd64
             runner: windows-2025
             mise: windows-x64.zip
-            mise_sha256: 706fecc47fba7e4da63f59dccd3262502c59e4699035548f1113df95fcfca96e
+            mise_sha256: 7f1fe5e4d1d0af60111bd954508033c39e6ad2a4364e83d93a26dcf504b40cd5
             target: x86_64-pc-windows-msvc
             file: windows-x86_64.exe
             exe: .exe
           - platform: windows-arm64
             runner: windows-11-arm
             mise: windows-arm64.zip
-            mise_sha256: bee83ff472860af33d1cf81a64e6effe34f219d76c7a924df332c8762a938db9
+            mise_sha256: 50f8ff0c2bd03a37dc501fbfd49d44a06d94194da29286972d42d953e2e38ffa
             target: aarch64-pc-windows-msvc
             file: windows-aarch64.exe
             exe: .exe
