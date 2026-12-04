@@ -8,6 +8,12 @@ changes to the generated code or the runtime bump the minor.
 
 ## [Unreleased]
 
+### Changed
+
+- Building the plugin from source (`cargo install`) needs Rust 1.100.1,
+  the new pinned toolchain. The release binaries, the runtime, and the
+  generated code are unaffected; their minimum stays Rust 1.92.
+
 ## [0.4.3] - 2026-11-21
 
 ### Added

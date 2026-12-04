@@ -653,7 +653,7 @@ outside Cargo and the tasks: `mise run gate`, `mise run generate`,
 output and runs the behaviour tests against it, and `examples/glossary`, a
 contract in use by a provider and a consumer. Edition 2024; `rust-version` is
 1.92 for the runtime and the generated code (what a consumer compiles) and
-1.100.0, the pinned toolchain, for the plugin. Apache-2.0, English docs.
+1.100.1, the pinned toolchain, for the plugin. Apache-2.0, English docs.
 
 Release: a version tag, and nothing else, starts
 `.github/workflows/release.yml` (decided by the owner, 6 October 2026). It

@@ -15,7 +15,7 @@ encoding, no transport, no view types. A method can also take or give an
 implementation of another service, in a field, a request, or a reply
 ([References to a service](#references-to-a-service)). The runtime crate
 `protocontract` holds the types the generated code names. The runtime and the generated code need
-Rust 1.92 or newer; building the plugin from source needs Rust 1.100.0 (the
+Rust 1.92 or newer; building the plugin from source needs Rust 1.100.1 (the
 release binaries need no Rust at all).
 
 ## What is generated

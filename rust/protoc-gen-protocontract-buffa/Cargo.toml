@@ -5,7 +5,7 @@ edition.workspace = true
 # A binary built with the pinned toolchain (rust-toolchain.toml): the
 # plugin may use every feature up to it. Consumers take the release
 # binary; only `cargo install` compiles it, with this rustc or newer.
-rust-version = "1.100.0"
+rust-version = "1.100.1"
 license.workspace = true
 repository.workspace = true
 description = "protoc plugin: plain Rust sync and async traits for protobuf services, over buffa message types"
