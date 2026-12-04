@@ -29,7 +29,7 @@ permissions:
 
 env:
   # mise.lock is lockfile format 4, which mise reads from 2026.11.11.
-  MISE_VERSION: 2026.11.12
+  MISE_VERSION: 2026.12.1
   PLUGIN: protoc-gen-protocontract-buffa
 
 defaults:

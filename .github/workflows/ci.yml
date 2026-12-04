@@ -21,7 +21,7 @@ concurrency:
 env:
   # As in release.yml. The checksum is that of the linux-x64 binary;
   # .github/scripts/mise-checksums.sh writes it.
-  MISE_VERSION: 2026.11.12
+  MISE_VERSION: 2026.12.1
   MISE_SHA256: 9c12c24f5eac6b6357e5265e2629166cc3005459037f5d747680a99e375ff2ab
 
 defaults:
