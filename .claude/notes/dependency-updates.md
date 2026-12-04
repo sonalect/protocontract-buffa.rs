@@ -40,7 +40,8 @@ follows `sonalect/serde_markdown`.
   are written at release, from the diff since the last tag.
 - The version a document names (`DESIGN.md` §9 and `README.md` name the
   plugin's Rust version).
-- The renewal of `REPIN_TOKEN` when it expires.
+- The renewal of `REPIN_TOKEN` when it expires: it was made on 4 December
+  2026 for 90 days, so about 4 March 2027.
 
 ## Schedule
 
