@@ -44,7 +44,7 @@ protoc-gen-protovalidate-buffa = { version = "0.12.1", version_prefix = "protoc-
 "http:protovalidate" = { version = "1.2.2", url = "https://github.com/bufbuild/protovalidate/releases/download/v{{ version }}/protovalidate-{{ version }}.tar.gz" }
 
 # Rust: the checks of the dependency graph (deny.toml).
-cargo-deny = "0.20.2"
+cargo-deny = "0.22.3"
 
 # Markdown.
 node = "26.13.0"
