@@ -45,10 +45,12 @@ follows `sonalect/serde_markdown`.
 
 ## Schedule
 
-Trial: every day before 06:00 UTC. **How to apply:** once the owner trusts
-it, set `schedule` to weekly, `['* 0-5 * * 1']`.
+Weekly, Monday before 06:00 UTC (owner, 5 December 2026), after a daily
+trial. **Why:** the owner merges by hand, so the hour does not matter; the
+frequency does: one batch a week, fewer intermediate versions. A checkbox
+of the Dependency Dashboard brings an update earlier.
 
-## To watch during the trial
+## To watch
 
 - The Dependency Dashboard issue: an update shown as pending forever means
   its datasource gives no release date and the quarantine never lets it

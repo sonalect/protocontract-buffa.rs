@@ -3,9 +3,8 @@
 {
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   extends: ['config:recommended', 'helpers:pinGitHubActionDigests'],
-  // Trial schedule: every day, so the flow can be watched. Widen to weekly
-  // once it is trusted (the note says how).
-  schedule: ['* 0-5 * * *'],
+  // Weekly, early on Monday (UTC), so the updates come as one batch.
+  schedule: ['* 0-5 * * 1'],
   // .claude/rules/dependency-quarantine.md: no version younger than 2 days,
   // security updates included. `strict` opens no branch until the age has
   // passed.
