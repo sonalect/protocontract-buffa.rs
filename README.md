@@ -515,7 +515,8 @@ references to a service; `cargo test -p refs-api` runs it.
 
 Get the plugin from the
 [Releases](https://github.com/sonalect/protocontract-buffa.rs/releases):
-static binaries for Linux, macOS, and Windows on amd64 and arm64, named
+static binaries for Linux and Windows on amd64 and arm64 and for macOS on
+arm64, named
 `protoc-gen-protocontract-buffa-<tag>-<os>-<arch>`, with their sha256 in
 `checksums-sha256.txt`. Releases up to v0.2.2 name the plugin
 `protoc-gen-contract-rust`. Or build it from crates.io:
@@ -638,13 +639,13 @@ target makes the binary static, with the flags in `.cargo/config.toml`
 | - | - | - |
 | Linux | `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl` | fully static: musl libc linked in (a static glibc is not supported) |
 | Windows | `x86_64-pc-windows-msvc`, `aarch64-pc-windows-msvc` | C runtime linked in (`+crt-static`): no Visual C++ redistributable |
-| macOS | `x86_64-apple-darwin`, `aarch64-apple-darwin` | system libraries only (Apple supports no static binary) |
+| macOS | `aarch64-apple-darwin` | system libraries only (Apple supports no static binary) |
 
 An annotated version tag `vX.Y.Z` on `main` runs the release workflow:
-the gate and the plugin's static binary on Linux, macOS, and
-Windows, each on amd64 and arm64; the runtime and the generated code built
+the gate and the plugin's static binary on Linux and
+Windows, each on amd64 and arm64, and on macOS on arm64; the runtime and the generated code built
 and tested with the minimum Rust version; then a GitHub Release with the
-six binaries and `checksums-sha256.txt`. The tag's message is the release
+five binaries and `checksums-sha256.txt`. The tag's message is the release
 notes.
 
 ## License

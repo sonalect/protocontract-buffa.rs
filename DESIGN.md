@@ -660,10 +660,10 @@ Release: a version tag, and nothing else, starts
 checks that the tag is annotated, points at a commit on `main`, has a
 message body, and matches `Cargo.toml` and `CHANGELOG.md`; runs
 `mise run gate` on
-`linux_amd64`, `linux_arm64`, `darwin_amd64`, `darwin_arm64`,
+`linux_amd64`, `linux_arm64`, `darwin_arm64`,
 `windows_amd64`, and `windows_arm64`; builds the plugin on each with Cargo
-(`--profile dist`); and, when all six pass, publishes the GitHub Release
-with the six binaries and `checksums-sha256.txt`, as buffa publishes
+(`--profile dist`); and, when all five pass, publishes the GitHub Release
+with the five binaries and `checksums-sha256.txt`, as buffa publishes
 them; the `bazel_utils` catalog takes each platform's sha256 from it into
 its `registry.bzl` and checks every download against it. The tag message is the
 release: its subject the title, its body the notes
@@ -671,7 +671,7 @@ release: its subject the title, its body the notes
 work, no Release.
 
 The binaries are named `protoc-gen-protocontract-buffa-{tag}-{file}`, `file`
-being `linux-x86_64`, `linux-aarch64`, `darwin-x86_64`, `darwin-aarch64`,
+being `linux-x86_64`, `linux-aarch64`, `darwin-aarch64`,
 `windows-x86_64.exe`, or `windows-aarch64.exe`, the shape the `kind: file`
 catalog of `bazel_utils/protoc/plugins` expects. They are static: Linux on
 the musl targets, Windows with a static C runtime (`.cargo/config.toml`).
@@ -681,7 +681,7 @@ static binary. The workflow checks each and runs it on an empty request.
 On `windows_arm64`, protoc-gen-buffa, protoc-gen-buffa-packaging, and
 protoc-gen-connect-rust publish no binary: `mise.toml` takes their x64
 build there, which runs under the emulation of Windows 11, so the golden
-check runs on all six platforms.
+check runs on all five platforms. Intel macOS is not a platform (item 49).
 
 Then add a `registry.bzl` for the plugin to `bazel_utils`. The runtime crate is published by git tag. Knowqore adds it to
 the named exceptions of its dependency quarantine, next to `scheda` and
@@ -733,7 +733,7 @@ the named exceptions of its dependency quarantine, next to `scheda` and
 | C2 | Bridges `Inline`, `Offload`, `Blocking`, for all four kinds of methods | T2 complete; O1, O5 answered. Done 6 October 2026: `//rust/golden:bridges_test`; plus connect-rust's output and protocontract-buffa's mounted in one module per package (`//rust/golden`) and a `buf generate` with the release binary into a fresh crate outside Bazel |
 | C3 | ~~Connect adapters~~ dropped 7 October 2026 (item 32) | — |
 | C4 | ~~Validation wrapper~~ dropped 7 October 2026 (item 33) | — |
-| C5 | Release workflow for six platforms and static binaries; the `bazel_utils` catalog entry | Knowqore generates through `protoc.plugin`. Workflow and `dist` profile written 6 October 2026, run on GitHub not yet |
+| C5 | Release workflow for five platforms and static binaries; the `bazel_utils` catalog entry | Knowqore generates through `protoc.plugin`. Workflow and `dist` profile written 6 October 2026, run on GitHub not yet |
 | C6 | References to a service (§4.7): the option, the reference type, `RuntimeCode::Unbound` and `NoRuntime`, `Dyn…Async::ptr_eq`, the `json` and `validate` parameters | T9. Done 18 October 2026: `//examples/refs/api:refs_test`, `//rust/protoc-gen-protocontract-buffa:lib_test` |
 
 C1, C2, and C5 are enough for Knowqore's first consumer, the format axis,
@@ -918,3 +918,8 @@ owner dropped the Connect adapters and the validation wrapper (items 32,
     A Bazel consumer still takes the plugin's release binaries through the
     `bazel_utils` catalog, and the runtime crate from crates.io.
     *Decided by the owner, 21 November 2026.*
+49. **No Intel macOS** (§9): no release binary, gate, or locked tool for
+    `x86_64-apple-darwin`. The platform is at its end, and cargo-deny
+    ships no binary for it from 0.21.0. Releases up to v0.4.3 keep theirs,
+    and the `bazel_utils` catalog stays on versions that have one.
+    *Decided by the owner, 5 December 2026.*

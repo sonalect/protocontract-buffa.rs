@@ -29,7 +29,7 @@ rustflags = ["-C", "target-feature=+crt-static"]
 [target.aarch64-pc-windows-msvc]
 rustflags = ["-C", "target-feature=+crt-static"]
 
-# macOS (x86_64-apple-darwin, aarch64-apple-darwin): nothing to set. Apple
+# macOS (aarch64-apple-darwin): nothing to set. Apple
 # supports no static libSystem, so a binary links the system libraries
 # dynamically and nothing else; Rust's own dependencies are always linked
 # in. The minimum macOS version is rustc's default for each target.

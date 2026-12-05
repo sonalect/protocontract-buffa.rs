@@ -1,6 +1,6 @@
 # Every pull request and every commit of main: `mise run gate` (mise.toml),
 # the command that runs before a local commit, and the minimum Rust version.
-# One platform here; release.yml runs the gate on all six before a release.
+# One platform here; release.yml runs the gate on all five before a release.
 name: CI
 
 on:

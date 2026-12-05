@@ -10,7 +10,7 @@ follows `sonalect/serde_markdown`.
   the 2-day quarantine (`dependency-quarantine.md`).
 - `.github/workflows/ci.yml`: `mise run gate` and the minimum Rust version
   on Linux, on every pull request and on main. `release.yml` still runs the
-  gate on all six platforms for a tag.
+  gate on all five platforms for a tag.
 - `.github/workflows/renovate-fixup.yml`: on a `renovate/` branch, writes
   the mise checksums (`.github/scripts/mise-checksums.sh`), runs
   `mise lock` and `mise run generate`, and pushes what changed with the

@@ -3,7 +3,7 @@ name: versioning
 description: >-
   Bump the protocontract-buffa crates in lockstep
   (Rust-style 0.x or SemVer after 1.0.0), update CHANGELOG.md, create the
-  matching GitHub tag, whose CI workflow tests six platforms and publishes
+  matching GitHub tag, whose CI workflow tests five platforms and publishes
   the GitHub Release with the plugin binaries, then publish both crates on
   crates.io. Use when releasing, tagging, publishing a GitHub release or a
   crate,
@@ -99,13 +99,13 @@ The tag starts `.github/workflows/release.yml`; nothing else does. It:
 1. fails at once unless the tag is annotated, points at a commit on
    `main`, has a message body, and is `v` plus the version in `Cargo.toml`
    with `## [MAJOR.MINOR.PATCH]` in `CHANGELOG.md`;
-2. runs `mise run gate` on six platforms
-   (`linux_amd64`, `linux_arm64`, `darwin_amd64`, `darwin_arm64`,
+2. runs `mise run gate` on five platforms
+   (`linux_amd64`, `linux_arm64`, `darwin_arm64`,
    `windows_amd64`, `windows_arm64`), and on each builds the plugin's
    static release binary with Cargo (`--profile dist`);
-3. when all six pass, publishes the GitHub Release for the tag: the six
+3. when all five pass, publishes the GitHub Release for the tag: the five
    binaries, named `protoc-gen-protocontract-buffa-{tag}-{file}` (`DESIGN.md`
-   §9), and `checksums-sha256.txt` for all six; the tag message's subject is the title,
+   §9), and `checksums-sha256.txt` for all five; the tag message's subject is the title,
    its body the notes. Not a draft, not a prerelease.
 
 Do not run `gh release create` by hand. A tag whose workflow failed has no

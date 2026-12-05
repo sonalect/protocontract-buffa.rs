@@ -14,6 +14,12 @@ changes to the generated code or the runtime bump the minor.
   the new pinned toolchain. The release binaries, the runtime, and the
   generated code are unaffected; their minimum stays Rust 1.92.
 
+### Removed
+
+- The release binary for Intel macOS (`darwin-x86_64`); releases up to
+  v0.4.3 keep theirs. On such a machine, stay on one of those or build
+  the plugin with `cargo install`, which is no longer tested there.
+
 ## [0.4.3] - 2026-11-21
 
 ### Added

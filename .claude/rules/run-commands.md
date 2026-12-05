@@ -36,8 +36,8 @@ by hand.
 
 `mise.toml` pins every tool outside Cargo; `mise.lock` holds its URL and
 sha256 per platform. After changing a version in `mise.toml`, run
-`mise lock --platform linux-x64,linux-arm64,macos-x64,macos-arm64,windows-x64,windows-arm64`
-so the release workflow on all six platforms finds it, and commit both
+`mise lock --platform linux-x64,linux-arm64,macos-arm64,windows-x64,windows-arm64`
+so the release workflow on all five platforms finds it, and commit both
 files (and `.mise/locks/`, the lock of an npm tool's packages).
 
 ## No sandbox
