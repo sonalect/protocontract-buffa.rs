@@ -34,7 +34,7 @@ protoc-gen-protovalidate-buffa = "github:mathematic-inc/protovalidate-buffa"
 # Protocol Buffers: buf and the plugins the templates name next to this
 # one. buffa and connect-rust ship no Windows ARM64 build: there their x64
 # one runs under the emulation of Windows 11.
-buf = "1.75.0"
+buf = "1.76.0"
 protoc-gen-buffa = { version = "0.9.2", matching = "protoc-gen-buffa-v", bin = "protoc-gen-buffa", platforms = { windows-arm64 = { asset_pattern = "protoc-gen-buffa-v{{ version }}-windows-x86_64.exe" } } }
 protoc-gen-buffa-packaging = { version = "0.9.2", matching = "protoc-gen-buffa-packaging-v", bin = "protoc-gen-buffa-packaging", platforms = { windows-arm64 = { asset_pattern = "protoc-gen-buffa-packaging-v{{ version }}-windows-x86_64.exe" } } }
 protoc-gen-connect-rust = { version = "0.9.1", bin = "protoc-gen-connect-rust", platforms = { windows-arm64 = { asset_pattern = "protoc-gen-connect-rust-v{{ version }}-windows-x86_64.exe" } } }
