@@ -47,7 +47,7 @@ protoc-gen-protovalidate-buffa = { version = "0.12.1", version_prefix = "protoc-
 cargo-deny = "0.22.3"
 
 # Markdown.
-node = "26.13.0"
+node = "26.14.0"
 "npm:markdownlint-cli2" = "0.24.2"
 
 # Every task script is bash: on Windows, the bash of Git for Windows.
