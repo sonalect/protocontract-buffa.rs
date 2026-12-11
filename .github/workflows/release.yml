@@ -86,32 +86,32 @@ jobs:
           - platform: linux-amd64
             runner: ubuntu-26.04
             mise: linux-x64
-            mise_sha256: 54d8ad3a649752eebefb30d4e9bc6febc9f158fc6f472ff51a38e6a777c3a610
+            mise_sha256: 78c52668fc94bc7e4b82a902f9a192f80296edd7a04990c4ff4da47d174ccdef
             target: x86_64-unknown-linux-musl
             file: linux-x86_64
           - platform: linux-arm64
             runner: ubuntu-26.04-arm
             mise: linux-arm64
-            mise_sha256: a82a02048e4802535fa703a2d197885f64a840c97bb5592ca81a1a020a9e864f
+            mise_sha256: 1ce80ad2b79f13e322c33ae25ecb221b1951fc25c85d5c52a19d05d5d6772395
             target: aarch64-unknown-linux-musl
             file: linux-aarch64
           - platform: macos-arm64
             runner: macos-26
             mise: macos-arm64
-            mise_sha256: 02d17fa1533dab5ecc6d81f61542c25a5a48185d7ac1f8d82e8a9be2334b8f05
+            mise_sha256: ce877812153add3e39f0263480e6f28629fd49716716d6d114759a4cc5232860
             target: aarch64-apple-darwin
             file: darwin-aarch64
           - platform: windows-amd64
             runner: windows-2025
             mise: windows-x64.zip
-            mise_sha256: 7f1fe5e4d1d0af60111bd954508033c39e6ad2a4364e83d93a26dcf504b40cd5
+            mise_sha256: fb7f1e496c64343c94170e21a21a2d8ec944df98930c3b608d043ed4281a85b2
             target: x86_64-pc-windows-msvc
             file: windows-x86_64.exe
             exe: .exe
           - platform: windows-arm64
             runner: windows-11-arm
             mise: windows-arm64.zip
-            mise_sha256: 50f8ff0c2bd03a37dc501fbfd49d44a06d94194da29286972d42d953e2e38ffa
+            mise_sha256: 73a65913a2c89a5b51b895409d29519f0faf358b196d17a2b03066aaed299246
             target: aarch64-pc-windows-msvc
             file: windows-aarch64.exe
             exe: .exe

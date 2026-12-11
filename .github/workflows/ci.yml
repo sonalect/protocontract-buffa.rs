@@ -22,7 +22,7 @@ env:
   # As in release.yml. The checksum is that of the linux-x64 binary;
   # .github/scripts/mise-checksums.sh writes it.
   MISE_VERSION: 2026.12.6
-  MISE_SHA256: 54d8ad3a649752eebefb30d4e9bc6febc9f158fc6f472ff51a38e6a777c3a610
+  MISE_SHA256: 78c52668fc94bc7e4b82a902f9a192f80296edd7a04990c4ff4da47d174ccdef
 
 defaults:
   run:
