@@ -40,7 +40,7 @@ heck = "0.5.0"
 prettyplease = "0.3.0"
 proc-macro2 = "1.0.107"
 # Only examples/refs uses it, next to protoc-gen-protovalidate-buffa.
-protovalidate-buffa = { version = "0.8.0", default-features = false }
+protovalidate-buffa = { version = "0.9.0", default-features = false }
 quote = "1.0.47"
 # serde and serde_json: only examples/refs (`json=true`).
 serde = "1.0.229"
