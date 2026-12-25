@@ -342,51 +342,51 @@ url_api = "https://api.github.com/repos/anthropics/connect-rust/releases/assets/
 provenance = "github-attestations"
 
 [[tools.protoc-gen-protovalidate-buffa]]
-version = "0.13.0"
+version = "0.13.2"
 backend = "github:mathematic-inc/protovalidate-buffa"
-specifiers = ["0.13.0"]
+specifiers = ["0.13.2"]
 
 [tools.protoc-gen-protovalidate-buffa.options]
 version_prefix = "protoc-gen-protovalidate-buffa-v"
 
 [tools.protoc-gen-protovalidate-buffa."platforms.linux-arm64"]
-checksum = "sha256:b8c53242259eda1afe17f9aacf293d30b05e14d479fcfa62f98e2c614162ba5c"
-url = "https://github.com/mathematic-inc/protovalidate-buffa/releases/download/protoc-gen-protovalidate-buffa-v0.13.0/protoc-gen-protovalidate-buffa-0.13.0-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/mathematic-inc/protovalidate-buffa/releases/assets/844354124"
+checksum = "sha256:02caa6b5ee1ff5cc035ec06a4087e80c1f0d80a370d2884e2cbc8b29c6199a09"
+url = "https://github.com/mathematic-inc/protovalidate-buffa/releases/download/protoc-gen-protovalidate-buffa-v0.13.2/protoc-gen-protovalidate-buffa-0.13.2-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/mathematic-inc/protovalidate-buffa/releases/assets/927798137"
 provenance = "github-attestations"
 
 [tools.protoc-gen-protovalidate-buffa."platforms.linux-arm64-musl"]
-checksum = "sha256:89680648f132d3fbe9c398373a33266567b30efa673ce052330e19c094b1487d"
-url = "https://github.com/mathematic-inc/protovalidate-buffa/releases/download/protoc-gen-protovalidate-buffa-v0.13.0/protoc-gen-protovalidate-buffa-0.13.0-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/mathematic-inc/protovalidate-buffa/releases/assets/844354147"
+checksum = "sha256:a011d0959d208bdbbb6948c996d83baa6ab87b6bbaddcfe2ca70f93614f1ec36"
+url = "https://github.com/mathematic-inc/protovalidate-buffa/releases/download/protoc-gen-protovalidate-buffa-v0.13.2/protoc-gen-protovalidate-buffa-0.13.2-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/mathematic-inc/protovalidate-buffa/releases/assets/927798218"
 provenance = "github-attestations"
 
 [tools.protoc-gen-protovalidate-buffa."platforms.linux-x64"]
-checksum = "sha256:0d48d9b8e8688195f61a454084b2ea8d00a54ab33566658ffdcdedf47763de1d"
-url = "https://github.com/mathematic-inc/protovalidate-buffa/releases/download/protoc-gen-protovalidate-buffa-v0.13.0/protoc-gen-protovalidate-buffa-0.13.0-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/mathematic-inc/protovalidate-buffa/releases/assets/844354194"
+checksum = "sha256:7f3dd2494317c0104ef66035e884e94527bb973a66fd1bc8a3cb459267b9d099"
+url = "https://github.com/mathematic-inc/protovalidate-buffa/releases/download/protoc-gen-protovalidate-buffa-v0.13.2/protoc-gen-protovalidate-buffa-0.13.2-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/mathematic-inc/protovalidate-buffa/releases/assets/927798295"
 provenance = "github-attestations"
 
 [tools.protoc-gen-protovalidate-buffa."platforms.linux-x64-musl"]
-checksum = "sha256:8a0d96521214991a2ee92c15d1ca578852b5d22a3d26f33cb63b65fb8f7cd2be"
-url = "https://github.com/mathematic-inc/protovalidate-buffa/releases/download/protoc-gen-protovalidate-buffa-v0.13.0/protoc-gen-protovalidate-buffa-0.13.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/mathematic-inc/protovalidate-buffa/releases/assets/844354214"
+checksum = "sha256:683ddb4056134c18974bc1259bb697a78590496f2d72b13042ab8095e40dd0c8"
+url = "https://github.com/mathematic-inc/protovalidate-buffa/releases/download/protoc-gen-protovalidate-buffa-v0.13.2/protoc-gen-protovalidate-buffa-0.13.2-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/mathematic-inc/protovalidate-buffa/releases/assets/927798343"
 provenance = "github-attestations"
 
 [tools.protoc-gen-protovalidate-buffa."platforms.macos-arm64"]
-checksum = "sha256:a3095d9a0da8562b85a82b5c70131a13f3eaa7b86284d3f7ce3971cf3d446986"
-url = "https://github.com/mathematic-inc/protovalidate-buffa/releases/download/protoc-gen-protovalidate-buffa-v0.13.0/protoc-gen-protovalidate-buffa-0.13.0-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/mathematic-inc/protovalidate-buffa/releases/assets/844354125"
+checksum = "sha256:0b677ba86731a40c3ab3d1683ae32d5b1e66d791900234304fda0b78f4343fd5"
+url = "https://github.com/mathematic-inc/protovalidate-buffa/releases/download/protoc-gen-protovalidate-buffa-v0.13.2/protoc-gen-protovalidate-buffa-0.13.2-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/mathematic-inc/protovalidate-buffa/releases/assets/927798135"
 provenance = "github-attestations"
 
 [tools.protoc-gen-protovalidate-buffa."platforms.windows-arm64"]
-checksum = "sha256:de1418e650b519f42e1dae7d5ec8d1067ec8c0b3f11b8d878a9c99dae8cb8e15"
-url = "https://github.com/mathematic-inc/protovalidate-buffa/releases/download/protoc-gen-protovalidate-buffa-v0.13.0/protoc-gen-protovalidate-buffa-0.13.0-aarch64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/mathematic-inc/protovalidate-buffa/releases/assets/844354123"
+checksum = "sha256:0d33972a51de029411a75a06a257b8ceb9b493706367e70642c39001b64b2aac"
+url = "https://github.com/mathematic-inc/protovalidate-buffa/releases/download/protoc-gen-protovalidate-buffa-v0.13.2/protoc-gen-protovalidate-buffa-0.13.2-aarch64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/mathematic-inc/protovalidate-buffa/releases/assets/927798139"
 provenance = "github-attestations"
 
 [tools.protoc-gen-protovalidate-buffa."platforms.windows-x64"]
-checksum = "sha256:faee222f02dadf6a3a2983796d771ecdafdd620bcd433e9a6f4afafebe3a2b87"
-url = "https://github.com/mathematic-inc/protovalidate-buffa/releases/download/protoc-gen-protovalidate-buffa-v0.13.0/protoc-gen-protovalidate-buffa-0.13.0-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/mathematic-inc/protovalidate-buffa/releases/assets/844354180"
+checksum = "sha256:3e2fcd3046dbdd906f3e7dc52ab6b46c6cd295dcf09b1ba69e08c85c9fb37c16"
+url = "https://github.com/mathematic-inc/protovalidate-buffa/releases/download/protoc-gen-protovalidate-buffa-v0.13.2/protoc-gen-protovalidate-buffa-0.13.2-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/mathematic-inc/protovalidate-buffa/releases/assets/927798274"
 provenance = "github-attestations"
