@@ -29,7 +29,7 @@ permissions:
 
 env:
   # mise.lock is lockfile format 4, which mise reads from 2026.11.11.
-  MISE_VERSION: 2026.12.6
+  MISE_VERSION: 2026.12.16
   PLUGIN: protoc-gen-protocontract-buffa
 
 defaults:
@@ -86,32 +86,32 @@ jobs:
           - platform: linux-amd64
             runner: ubuntu-26.04
             mise: linux-x64
-            mise_sha256: 78c52668fc94bc7e4b82a902f9a192f80296edd7a04990c4ff4da47d174ccdef
+            mise_sha256: 18b1203efc742337a38bac69d0ad0e083ac1209c1f0f5ba63d69cce79d5cc3c5
             target: x86_64-unknown-linux-musl
             file: linux-x86_64
           - platform: linux-arm64
             runner: ubuntu-26.04-arm
             mise: linux-arm64
-            mise_sha256: 1ce80ad2b79f13e322c33ae25ecb221b1951fc25c85d5c52a19d05d5d6772395
+            mise_sha256: 2080b1cbac90a3a6304233138ef5387229c03da188a063cc1aa3ff02b532ce2f
             target: aarch64-unknown-linux-musl
             file: linux-aarch64
           - platform: macos-arm64
             runner: macos-26
             mise: macos-arm64
-            mise_sha256: ce877812153add3e39f0263480e6f28629fd49716716d6d114759a4cc5232860
+            mise_sha256: a1dfc4c8035be4b7d49f7c059cc5a665c218076b190fd05bec1965667d598eea
             target: aarch64-apple-darwin
             file: darwin-aarch64
           - platform: windows-amd64
             runner: windows-2025
             mise: windows-x64.zip
-            mise_sha256: fb7f1e496c64343c94170e21a21a2d8ec944df98930c3b608d043ed4281a85b2
+            mise_sha256: ae81de5ebda7814c01562091dddf047068d65a78d4dc3517445b7ada71172619
             target: x86_64-pc-windows-msvc
             file: windows-x86_64.exe
             exe: .exe
           - platform: windows-arm64
             runner: windows-11-arm
             mise: windows-arm64.zip
-            mise_sha256: 73a65913a2c89a5b51b895409d29519f0faf358b196d17a2b03066aaed299246
+            mise_sha256: a6321c458612991f5dd799633f2f2c9b7f962a5a1fde0800c99ff71213cbe3ea
             target: aarch64-pc-windows-msvc
             file: windows-aarch64.exe
             exe: .exe
